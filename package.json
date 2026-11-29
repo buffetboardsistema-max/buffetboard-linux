@@ -1,0 +1,31 @@
+{
+  "name": "buffet-board",
+  "productName": "Buffet Board",
+  "version": "1.0.0",
+  "description": "Gestão da cozinha: etiqueta de validade, custo do prato, estoque e escala.",
+  "homepage": "https://buffetboard.com.br",
+  "author": { "name": "Buffet Board", "email": "contato@buffetboard.com.br" },
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": { "dist": "electron-builder --linux snap AppImage" },
+  "devDependencies": { "electron": "^33.2.0", "electron-builder": "^25.1.8" },
+  "build": {
+    "appId": "br.com.buffetboard.linux",
+    "productName": "Buffet Board",
+    "directories": { "output": "saida" },
+    "files": ["main.js", "build/icon.png"],
+    "linux": {
+      "target": ["snap", "AppImage"],
+      "category": "Office",
+      "icon": "build/icon.png",
+      "synopsis": "Etiqueta, custo do prato, estoque e escala da cozinha",
+      "description": "O Buffet Board organiza a cozinha do restaurante, buffet, lanchonete ou marmitaria: etiqueta de validade conforme a ANVISA, ficha técnica e custo do prato, estoque, escala da equipe, caixa e lucro do dia.\n\nA versão para Linux é uma homenagem ao primeiro servidor do Buffet Board: um PC com Linux, onde tudo começou."
+    },
+    "snap": {
+      "summary": "Gestão da cozinha no computador",
+      "grade": "stable",
+      "confinement": "strict",
+      "plugs": ["default", "network"]
+    }
+  }
+}
