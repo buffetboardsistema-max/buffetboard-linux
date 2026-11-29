@@ -11,7 +11,7 @@ jobs:
           node-version: 20
       - run: sudo snap install snapcraft --classic
       - run: npm install
-      - run: npm run dist
+      - run: npx electron-builder --linux snap AppImage --publish never
       - name: Enviar para a Snap Store
         env:
           SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
