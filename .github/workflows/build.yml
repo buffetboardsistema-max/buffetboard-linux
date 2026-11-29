@@ -1,0 +1,24 @@
+name: Gerar app Linux
+on: [push, workflow_dispatch]
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: if [ -f buffetboard-linux.zip ]; then unzip -o buffetboard-linux.zip && cp -r buffetboard-linux/. . && rm -rf buffetboard-linux; fi
+      - run: mkdir -p build && if [ -f icon.png ]; then mv icon.png build/icon.png; fi
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: sudo snap install snapcraft --classic
+      - run: npm install
+      - run: npm run dist
+      - name: Enviar para a Snap Store (se o segredo existir)
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+        run: if [ -n "$SNAPCRAFT_STORE_CREDENTIALS" ]; then snapcraft upload --release=stable saida/*.snap; else echo "Sem segredo: so gerei o arquivo"; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BuffetBoard-Linux
+          path: |
+            saida/*.snap
+            saida/*.AppImage
